@@ -1,0 +1,67 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+/* =====================================
+   TABEL USER FILAMENT
+===================================== */
+
+/* Warna teks seluruh tabel */
+.fi-ta-table th,
+.fi-ta-table td,
+.fi-ta-cell,
+.fi-ta-header-cell {
+    color: #1e293b !important;
+}
+
+/* Nomor urut */
+.fi-ta-table td:first-child {
+    color: #334155 !important;
+    font-weight: 700 !important;
+}
+
+/* Nama pengguna */
+.fi-ta-table .fi-ta-text {
+    color: #1e293b !important;
+}
+
+/* Badge status */
+.fi-ta-badge,
+.fi-badge {
+    font-weight: 700 !important;
+    opacity: 1 !important;
+}
+
+/* Status Aktif */
+.fi-ta-table .fi-badge-color-success,
+.fi-ta-table .fi-color-success {
+    background-color: #dcfce7 !important;
+    color: #166534 !important;
+}
+
+/* Status Nonaktif */
+.fi-ta-table .fi-badge-color-danger,
+.fi-ta-table .fi-color-danger {
+    background-color: #fee2e2 !important;
+    color: #991b1b !important;
+}
+
+/* Badge Admin */
+.fi-ta-table .fi-badge-color-primary,
+.fi-ta-table .fi-color-primary {
+    color: #1d4ed8 !important;
+}
+
+/* Badge Kasir */
+.fi-ta-table .fi-badge-color-info,
+.fi-ta-table .fi-color-info {
+    color: #0369a1 !important;
+}
