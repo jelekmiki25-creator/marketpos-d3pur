@@ -679,13 +679,16 @@
                 throw new Error('Kamera tidak ditemukan.');
             }
 
-            const selectedCamera = cameras[0];
+            const selectedCamera =
+    cameras.find(camera =>
+        /back|rear|environment|belakang/i.test(camera.label)
+    ) || cameras[cameras.length - 1];
 
             console.log('Daftar kamera:', cameras);
             console.log('Kamera dipilih:', selectedCamera.label);
 
-            await scanner.start(
-                selectedCamera.id,
+         await scanner.start(
+    selectedCamera.id,
                 {
                     fps: 10,
                     disableFlip: false
@@ -702,11 +705,15 @@
 
             console.log('MarketPOS scanner berhasil aktif.');
 
-        } catch (error) {
-
-            console.error('Gagal membuka kamera:', error);
-
-            status('Kamera gagal dibuka. Periksa izin kamera.');
+   } catch (error) {
+    console.error('Gagal membuka kamera:', error);
+    status(
+        'Kamera gagal: ' +
+        error.name +
+        ' - ' +
+        error.message
+    );
+}
 
             if (scanner) {
                 try {
